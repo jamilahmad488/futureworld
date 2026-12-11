@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+// FIX: Use native import so Astro bundles the JSON during build
+import allReports from '../../data/legacy-reports.json';
+
+export function getStaticPaths() {
+  return [
+    { params: { domain: 'climate' } },
+    { params: { domain: 'ai' } },
+    { params: { domain: 'energy' } },
+    { params: { domain: 'geopolitics' } },
+    { params: { domain: 'futures' } },
+  ];
+}
+
+const { domain } = Astro.params;
+
+// Filter and Group
+const domainReports = allReports.filter(r => r.domain === domain);
+const forces = domainReports.filter(r => r.category === 'Forces');
+const pillars = domainReports.filter(r => r.category === 'Pillars');
+const others = domainReports.filter(r => r.category === 'Others');
+
+const domainTitle = domain.charAt(0).toUpperCase() + domain.slice(1);
+---
+
+<BaseLayout title={`${domainTitle} Intelligence`}>
+  <div class="research-container">
+    
+    <div class="research-header">
+      <a href="/research" class="back-link">← All Domains</a>
+      <h1 class="research-title stellar-text" style="margin-top: 1rem;">{domainTitle} Intelligence</h1>
+      <p class="research-subtitle">Strategic briefings, foundational pillars, and operational reports.</p>
+    </div>
+
+    <!-- 1. FORCES -->
+    {forces.length > 0 && (
+      <div class="hierarchy-section">
+        <h2 class="section-heading force-heading">⚡ Strategic Forces Shaping the Future</h2>
+        <div class="research-grid">
+          {forces.map((r) => (
+            <a href={r.url} class="research-card force-card">
+              <div class="card-header"><span class="card-domain">Force</span><span class="card-badge">Flagship</span></div>
+              <h3 class="card-title">{r.title}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- 2. PILLARS -->
+    {pillars.length > 0 && (
+      <div class="hierarchy-section">
+        <h2 class="section-heading pillar-heading">🏛️ Core Pillars & Foundations</h2>
+        <div class="research-grid">
+          {pillars.map((r) => (
+            <a href={r.url} class="research-card pillar-card">
+              <div class="card-header"><span class="card-domain">Pillar</span><span class="card-badge">Core</span></div>
+              <h3 class="card-title">{r.title}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- 3. OTHERS -->
+    {others.length > 0 && (
+      <div class="hierarchy-section">
+        <h2 class="section-heading">📄 Briefings & Principles ({others.length})</h2>
+        <div class="research-grid">
+          {others.map((r) => (
+            <a href={r.url} class="research-card">
+              <div class="card-header"><span class="card-domain">{domainTitle}</span></div>
+              <h3 class="card-title">{r.title}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+  </div>
+</BaseLayout>

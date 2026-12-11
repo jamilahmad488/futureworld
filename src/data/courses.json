@@ -1,0 +1,87 @@
+[
+  {
+    "title": "Practical AI & Website Building Course",
+    "url": "/courses/practical-ai-website-building/index.html",
+    "description": "Introduce the course, audience, outcomes and access points"
+  },
+  {
+    "title": "Module 1: Setting the Digital Environment",
+    "url": "/courses/practical-ai-website-building/module-1/index.html",
+    "description": "Organize Module 1 learning sequence and outcomes"
+  },
+  {
+    "title": "Lecture 1.1: The New Way of Learning",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-1-the-new-way-of-learning/index.html",
+    "description": "Deliver a structured practical learning unit"
+  },
+  {
+    "title": "Lecture 1.2: Understanding AI as Your Digital Assistant",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-2-understanding-ai-as-your-digital-assistant/index.html",
+    "description": "Deliver a structured practical learning unit"
+  },
+  {
+    "title": "Lecture 1.2 Prompt Library",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-2-understanding-ai-as-your-digital-assistant/prompt-library/index.html",
+    "description": "Provide reusable prompts supporting a specific lecture"
+  },
+  {
+    "title": "Lecture 1.3: Creating the Essential Accounts",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-3-creating-essential-accounts/index.html",
+    "description": "Deliver a structured practical learning unit"
+  },
+  {
+    "title": "Lecture 1.3 Prompt Library",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-3-creating-essential-accounts/prompt-library/index.html",
+    "description": "Provide reusable prompts supporting a specific lecture"
+  },
+  {
+    "title": "Lecture 1.4: Installing the Required Software",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-4-installing-required-software/index.html",
+    "description": "Deliver a structured practical learning unit"
+  },
+  {
+    "title": "Lecture 1.4 Prompt Library",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-4-installing-required-software/prompt-library/index.html",
+    "description": "Provide reusable prompts supporting a specific lecture"
+  },
+  {
+    "title": "Lecture 1.5: Creating the Project Folder System",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-5-creating-project-folder-system/index.html",
+    "description": "Deliver a structured practical learning unit"
+  },
+  {
+    "title": "Lecture 1.5 Prompt Library",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-5-creating-project-folder-system/prompt-library/index.html",
+    "description": "Provide reusable prompts supporting a specific lecture"
+  },
+  {
+    "title": "Lecture 1.6: Understanding Local Folder, GitHub Repository and Public Website",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-6-understanding-local-folder-github-repository-and-public-website/index.html",
+    "description": "Deliver a structured practical learning unit"
+  },
+  {
+    "title": "Lecture 1.6 Prompt Library",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-6-understanding-local-folder-github-repository-and-public-website/prompt-library/index.html",
+    "description": "Provide reusable prompts supporting a specific lecture"
+  },
+  {
+    "title": "Lecture 1.7: Publishing Your First Website",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-7-publishing-your-first-website/index.html",
+    "description": "Deliver a structured practical learning unit"
+  },
+  {
+    "title": "Lecture 1.7 Prompt Library",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-7-publishing-your-first-website/prompt-library/index.html",
+    "description": "Provide reusable prompts supporting a specific lecture"
+  },
+  {
+    "title": "Lecture 1.8 Coming Soon",
+    "url": "/courses/practical-ai-website-building/module-1/lecture-1-8-module-1-practical-project/index.html",
+    "description": "Lecture 1.8: Module 1 Practical Project is coming soon."
+  },
+  {
+    "title": "Course Outline",
+    "url": "/courses/practical-ai-website-building/outline/index.html",
+    "description": "Summarize the course curriculum"
+  }
+]

@@ -1,0 +1,85 @@
+/* === FWI UNIFIED BRAND FIX === */
+
+/* 1. Fix Navigation Spacing */
+body {
+  padding-top: 100px !important; /* Push content down so it doesn't hide behind fixed nav */
+}
+
+/* 2. Force Font Sizes (The "Nuke" Option) */
+.hero h1, .page-hero h1, h1.stellar-text, .hero-orbit + h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem) !important; /* Max 3.2rem, was 7rem */
+  line-height: 1.15 !important;
+  margin-bottom: 1.5rem !important;
+  letter-spacing: 0.02em !important;
+}
+
+.section-title h2, .dashboard-panel h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem) !important; /* Max 2.2rem, was 3.5rem */
+  margin-bottom: 1.5rem !important;
+}
+
+.intel-card h3, .metric-card strong {
+  font-size: 1.15rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.lead, .page-hero p {
+  font-size: clamp(1rem, 1.5vw, 1.25rem) !important;
+  line-height: 1.6 !important;
+}
+
+/* 3. New Navigation Styles (Matches Astro BaseLayout) */
+.fwi-new-nav {
+  position: fixed !important;
+  top: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px 20px !important;
+  border: 1px solid rgba(34, 211, 238, 0.2) !important;
+  border-radius: 999px !important;
+  background: rgba(2, 6, 23, 0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+}
+
+.fwi-new-nav a {
+  color: white !important;
+  text-decoration: none !important;
+  padding: 8px 16px !important;
+  border-radius: 999px !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease !important;
+}
+
+.fwi-new-nav a:hover {
+  background: rgba(34, 211, 238, 0.15) !important;
+  color: #22d3ee !important;
+}
+
+.fwi-new-nav .brand-pill {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding-right: 20px !important;
+  border-right: 1px solid rgba(255,255,255,0.1) !important;
+  margin-right: 8px !important;
+}
+
+.fwi-new-nav .brand-pill span {
+  background: linear-gradient(115deg, #22d3ee, #fff, #a78bfa, #facc15) !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* Hide old nav elements if they persist */
+nav.floating-nav:not(.fwi-new-nav), header nav {
+  display: none !important;
+}

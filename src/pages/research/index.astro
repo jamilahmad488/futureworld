@@ -1,71 +1,36 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
-import { readFileSync } from 'fs';
-import { fileURLToPath } from 'url';
 
-// New Markdown reports
-const mdReports = await getCollection('research');
-const mdCards = mdReports.map(r => ({
-  title: r.data.title,
-  domain: r.data.domain,
-  summary: r.data.summary,
-  // FIX: Match the slug logic used in [slug].astro
-  url: `/research/${r.id.replace(/\.md$/, '')}/`,
-  type: 'new'
-}));
-
-// Legacy cinematic reports
-const jsonPath = new URL('../../data/legacy-reports.json', import.meta.url);
-const legacyReports = JSON.parse(readFileSync(jsonPath, 'utf-8'));
-
-const allReports = [...mdCards, ...legacyReports];
-
-// Group by domain
-const domainOrder = [
-  { key: 'ai', label: 'Artificial Intelligence' },
-  { key: 'climate', label: 'Climate & Environment' },
-  { key: 'geopolitics', label: 'Geopolitics & Strategy' },
-  { key: 'energy', label: 'Energy & Infrastructure' },
-  { key: 'futures', label: 'Strategic Futures' },
+// Define the domains in your requested order
+const domains = [
+  { key: 'climate', label: 'Climate', count: '36 Reports', desc: 'Global system-shaping forces, adaptation, and resilience.' },
+  { key: 'ai', label: 'Artificial Intelligence', count: '5 Reports', desc: 'Cognitive infrastructure, agents, and model foundations.' },
+  { key: 'energy', label: 'Energy', count: 'Transition & Security', desc: 'Infrastructure shifts and grid resilience shaping 2035.' },
+  { key: 'geopolitics', label: 'Geopolitics', count: 'Strategy & Power', desc: 'Multipolar shifts, chokepoints, and international law.' },
+  { key: 'futures', label: 'Strategic Futures', count: 'Foresight & Governance', desc: 'Resilience, shaping forces, and long-term stewardship.' },
 ];
-const grouped = domainOrder.map(d => ({
-  label: d.label,
-  items: allReports.filter(r => r.domain === d.key)
-})).filter(g => g.items.length > 0);
 ---
 
-<BaseLayout title="Research & Intelligence">
-  <section class="py-12">
-    <h1 class="text-4xl font-bold text-slate-900 mb-4">Research Library</h1>
-    <p class="text-lg text-slate-600 mb-12 max-w-2xl">
-      Evidence-linked briefings across climate, AI, geopolitics, energy and strategic futures.
-    </p>
+<BaseLayout title="Research Domains">
+  <div class="research-container">
+    <div class="research-header" style="text-align: center; margin-bottom: 4rem;">
+      <h1 class="research-title stellar-text">Research Intelligence</h1>
+      <p class="research-subtitle" style="margin: 0 auto;">
+        Select a domain below to access our evidence-linked briefings and cinematic reports.
+      </p>
+    </div>
 
-    {grouped.map((group) => (
-      <div class="mb-14">
-        <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-          <span class="inline-block h-6 w-1.5 rounded bg-blue-600"></span>
-          {group.label}
-          <span class="text-sm font-medium text-slate-400">({group.items.length})</span>
-        </h2>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {group.items.map((report) => (
-            <a href={report.url} class="group block rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:border-blue-500 hover:shadow-md transition-all">
-              <div class="flex items-center justify-between mb-4">
-                <span class="text-xs font-bold uppercase tracking-wider text-blue-600">{report.domain}</span>
-                {report.type === 'legacy' && (
-                  <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">Cinematic</span>
-                )}
-              </div>
-              <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 mb-2 line-clamp-2">{report.title}</h3>
-              {report.summary && (
-                <p class="text-sm text-slate-600 line-clamp-3">{report.summary}</p>
-              )}
-            </a>
-          ))}
-        </div>
-      </div>
-    ))}
-  </section>
+    <div class="domain-grid">
+      {domains.map((domain) => (
+        <a href={`/research/${domain.key}`} class="domain-button">
+          <div class="domain-content">
+            <h3 class="domain-label">{domain.label}</h3>
+            <p class="domain-desc">{domain.desc}</p>
+            <span class="domain-count">{domain.count}</span>
+          </div>
+          <div class="domain-arrow">→</div>
+        </a>
+      ))}
+    </div>
+  </div>
 </BaseLayout>

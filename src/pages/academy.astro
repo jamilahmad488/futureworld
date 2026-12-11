@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import courses from '../data/courses.json';
+---
+
+<BaseLayout title="FWI Academy">
+  <div class="products-container">
+    <div class="product-detail-hero">
+      <div class="badge" style="margin-bottom: 2rem;">Education & Training</div>
+      <h1 class="detail-title stellar-text">FWI Academy</h1>
+      <p class="detail-desc">
+        Practical, evidence-linked courses built on the same foundations as our research —
+        AI literacy, website building, and strategic thinking for the 2035 horizon.
+      </p>
+    </div>
+
+    <div class="standards-section">
+      <h2 class="standards-title stellar-text">Available Courses ({courses.length})</h2>
+      {courses.length > 0 ? (
+        <div class="products-grid">
+          {courses.map((course) => (
+            <a href={course.url} class="product-card">
+              <div class="product-header">
+                <span class="product-status">Course</span>
+                <span class="product-price">Cinematic</span>
+              </div>
+              <h2 class="product-title">{course.title}</h2>
+              {course.description && <p class="product-desc">{course.description}</p>}
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p style="color:#9ca3af;text-align:center;padding:3rem;">No courses found yet.</p>
+      )}
+    </div>
+  </div>
+</BaseLayout>

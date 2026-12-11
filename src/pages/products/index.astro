@@ -6,29 +6,25 @@ const products = await getCollection('products');
 ---
 
 <BaseLayout title="Digital Products">
-  <section class="py-12">
-    <h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-4">Digital Products</h1>
-    <p class="text-lg text-slate-600 dark:text-slate-300 mb-12 max-w-2xl">
-      Practical software and digital tools designed to support independent professionals, built on our core principles of local-first processing and transparent licensing.
-    </p>
+  <div class="products-container">
+    <div class="products-header">
+      <h1 class="products-title stellar-text">Digital Products</h1>
+      <p class="products-subtitle">
+        Practical software and digital tools designed to support independent professionals, built on our core principles of local-first processing and transparent licensing.
+      </p>
+    </div>
 
-    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <div class="products-grid">
       {products.map((product) => (
-        <a href={`/products/${product.slug}`} class="group block rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md hover:border-blue-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700">
-          <div class="flex items-center justify-between mb-4">
-            <span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold uppercase text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
-              {product.data.status}
-            </span>
-            <span class="text-sm font-medium text-slate-500 dark:text-slate-400">{product.data.price}</span>
+        <a href={`/products/${product.id.replace(/\.md$/, '')}`} class="product-card">
+          <div class="product-header">
+            <span class="product-status">{product.data.status}</span>
+            <span class="product-price">{product.data.price}</span>
           </div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 mb-2">
-            {product.data.title}
-          </h2>
-          <p class="text-slate-600 dark:text-slate-300 text-sm line-clamp-3">
-            {product.data.description}
-          </p>
+          <h2 class="product-title">{product.data.title}</h2>
+          <p class="product-desc">{product.data.description}</p>
         </a>
       ))}
     </div>
-  </section>
+  </div>
 </BaseLayout>

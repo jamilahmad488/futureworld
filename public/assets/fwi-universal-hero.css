@@ -309,3 +309,11 @@
     -webkit-text-fill-color: #111827;
   }
 }
+
+/* === FWI BRAND OVERRIDE v1 (auto-appended) === */
+.hero,.page-hero{padding-top:210px!important}
+.hero h1,.page-hero h1{font-size:clamp(1.75rem,3.2vw,2.6rem)!important;line-height:1.15!important;letter-spacing:.02em!important}
+.section-title h2{font-size:clamp(1.3rem,2.2vw,1.9rem)!important}
+.intel-card h3,.metric-card strong,.signal h3{font-size:1.1rem!important}
+.lead,.page-hero p{font-size:clamp(.95rem,1.4vw,1.15rem)!important}
+@media(max-width:860px){.hero,.page-hero{padding-top:130px!important}}

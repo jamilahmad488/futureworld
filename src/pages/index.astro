@@ -5,38 +5,48 @@ const products = await getCollection('products');
 const flagship = products.find(p => p.slug === 'fwi-studio');
 ---
 <BaseLayout title="Global Futures Intelligence & Local-First Tools">
-  <section class="py-20 text-center">
-    <span class="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-700 mb-6">
-      Research · Tools · Education
-    </span>
-    <h1 class="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-      Strategic intelligence, <span class="text-blue-600">localized.</span>
-    </h1>
-    <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600">
+  
+  <section class="hero-section">
+    <div class="badge">Research · Tools · Education</div>
+    
+    <h1 class="hero-title stellar-text">Strategic intelligence, localized.</h1>
+    
+    <p class="hero-desc">
       Open research on climate, AI, geopolitics and energy — paired with privacy-first desktop tools that never upload your data.
     </p>
-    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="/products" class="rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors">Explore FWI Tools</a>
-      <a href="/research" class="rounded-lg bg-white px-8 py-3 font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 transition-colors">Read the Research</a>
+    
+    <div class="button-group">
+      <a href="/products" class="btn btn-cyan">Explore FWI Tools</a>
+      <a href="/research" class="btn btn-white">Read the Research</a>
     </div>
   </section>
 
-  <section class="py-16 border-t border-slate-200">
-    <h2 class="text-center text-3xl font-bold text-slate-900 mb-12">The FWI Standard</h2>
-    <div class="grid gap-8 md:grid-cols-3">
-      <div class="rounded-xl border border-slate-200 bg-white p-6"><h3 class="font-bold text-slate-900 mb-2">Local-First</h3><p class="text-sm text-slate-600">Tools run on your machine. No cloud dependency, no data harvesting.</p></div>
-      <div class="rounded-xl border border-slate-200 bg-white p-6"><h3 class="font-bold text-slate-900 mb-2">Evidence-Linked</h3><p class="text-sm text-slate-600">Every output ties back to a verifiable source — in research and in software.</p></div>
-      <div class="rounded-xl border border-slate-200 bg-white p-6"><h3 class="font-bold text-slate-900 mb-2">Transparent</h3><p class="text-sm text-slate-600">Clear licensing, honest capabilities, and an open editorial charter.</p></div>
+  <section class="standards-section">
+    <h2 class="standards-title stellar-text">The FWI Standard</h2>
+    <div class="standards-grid">
+      <div class="standard-card">
+        <h3>Local-First</h3>
+        <p>Tools run on your machine. No cloud dependency, no data harvesting.</p>
+      </div>
+      <div class="standard-card">
+        <h3>Evidence-Linked</h3>
+        <p>Every output ties back to a verifiable source — in research and in software.</p>
+      </div>
+      <div class="standard-card">
+        <h3>Transparent</h3>
+        <p>Clear licensing, honest capabilities, and an open editorial charter.</p>
+      </div>
     </div>
   </section>
 
   {flagship && (
-    <section class="py-16 border-t border-slate-200">
-      <div class="rounded-2xl bg-slate-900 text-white p-10 text-center">
-        <h2 class="text-2xl font-bold mb-2">Featured: {flagship.data.title}</h2>
-        <p class="text-slate-300 mb-6">{flagship.data.description}</p>
-        <a href="/products/fwi-studio" class="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold hover:bg-blue-500 transition-colors">Learn More & Start Free Trial</a>
+    <section class="featured-section">
+      <div class="featured-box">
+        <h2>Featured: {flagship.data.title}</h2>
+        <p>{flagship.data.description}</p>
+        <a href="/products/fwi-studio" class="btn btn-cyan">Learn More & Start Free Trial</a>
       </div>
     </section>
   )}
+
 </BaseLayout>

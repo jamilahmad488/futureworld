@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const reports = await getCollection('research');
+  return reports.map((entry) => ({
+    // FIX: Use entry.id and strip the .md extension to create a clean slug
+    params: { slug: entry.id.replace(/\.md$/, '') },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, domain, summary, reportId, publishDate } = entry.data;
+---
+
+<BaseLayout title={title}>
+  <article class="py-8 max-w-3xl mx-auto">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-blue-700">{domain}</span>
+      {reportId && <span class="text-xs font-mono text-slate-500">{reportId}</span>}
+    </div>
+    <h1 class="text-4xl font-extrabold text-slate-900 mb-3">{title}</h1>
+    <p class="text-lg text-slate-600 mb-8 border-l-4 border-blue-600 pl-4">{summary}</p>
+    <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+      <Content />
+    </div>
+    <div class="mt-12 pt-8 border-t border-slate-200">
+      <a href="/research" class="text-blue-600 font-semibold hover:underline">← Back to Research Library</a>
+    </div>
+  </article>
+</BaseLayout>

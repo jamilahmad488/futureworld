@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://futureworldintelligence.org/sitemap.xml
+Sitemap: https://futureworldintelligence.org/sitemap-index.xml

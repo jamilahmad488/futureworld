@@ -4,12 +4,14 @@ backend:
   branch: main
   open_authoring: true
 
+# Where uploaded files (software/images) go
 media_folder: "public/uploads"
 public_folder: "/uploads"
 
 publish_mode: editorial_workflow
 
 collections:
+  # COLLECTION 1: RESEARCH REPORTS
   - name: "research"
     label: "Research Reports"
     folder: "src/content/research"
@@ -21,7 +23,24 @@ collections:
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Domain", name: "domain", widget: "select", options: ["ai", "climate", "energy", "geopolitics", "futures"]}
       - {label: "Category", name: "category", widget: "select", options: ["Forces", "Pillars", "Others"]}
-      - {label: "Publication date", name: "date", widget: "datetime"}
+      - {label: "Date", name: "date", widget: "datetime"}
       - {label: "Summary", name: "summary", widget: "text"}
       - {label: "Author", name: "author", widget: "string", default: "FutureWorld Intelligence"}
-      - {label: "Article", name: "body", widget: "markdown"}
+      - {label: "Body", name: "body", widget: "markdown"}
+
+  # COLLECTION 2: DIGITAL PRODUCTS (WITH SOFTWARE UPLOAD)
+  - name: "products"
+    label: "Digital Products"
+    folder: "src/content/products"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    fields:
+      - {label: "Product Name", name: "title", widget: "string"}
+      - {label: "Tagline", name: "tagline", widget: "string"}
+      - {label: "Price", name: "price", widget: "string", default: "Free"}
+      - {label: "Description", name: "description", widget: "markdown"}
+      # THIS IS THE SOFTWARE UPLOADER
+      - {label: "Software File", name: "file", widget: "file", required: false}
+      - {label: "Cover Image", name: "image", widget: "image", required: false}

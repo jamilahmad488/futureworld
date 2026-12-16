@@ -2,16 +2,15 @@ backend:
   name: github
   repo: jamilahmad488/futureworld
   branch: main
-  open_authoring: true
+  auth_type: implicit
+  app_id: Ov23liPnK4wXqWdNchXF
 
-# Where uploaded files (software/images) go
 media_folder: "public/uploads"
 public_folder: "/uploads"
 
 publish_mode: editorial_workflow
 
 collections:
-  # COLLECTION 1: RESEARCH REPORTS
   - name: "research"
     label: "Research Reports"
     folder: "src/content/research"
@@ -28,7 +27,6 @@ collections:
       - {label: "Author", name: "author", widget: "string", default: "FutureWorld Intelligence"}
       - {label: "Body", name: "body", widget: "markdown"}
 
-  # COLLECTION 2: DIGITAL PRODUCTS (WITH SOFTWARE UPLOAD)
   - name: "products"
     label: "Digital Products"
     folder: "src/content/products"
@@ -41,6 +39,5 @@ collections:
       - {label: "Tagline", name: "tagline", widget: "string"}
       - {label: "Price", name: "price", widget: "string", default: "Free"}
       - {label: "Description", name: "description", widget: "markdown"}
-      # THIS IS THE SOFTWARE UPLOADER
       - {label: "Software File", name: "file", widget: "file", required: false}
       - {label: "Cover Image", name: "image", widget: "image", required: false}

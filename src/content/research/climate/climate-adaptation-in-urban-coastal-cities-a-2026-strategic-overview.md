@@ -2,7 +2,7 @@
 title: Climate Adaptation in Urban Coastal Cities: A 2026 Strategic Overview
 domain: climate
 summary: Coastal urban centers worldwide are accelerating the integration of ecosystem-based adaptation strategies into municipal planning frameworks. As of la...
-reportId: FWI-CLI-20261223-D996
+reportId: FWI-CLI-20261223-676D
 publishDate: 2026-12-22
 author: FutureWorld Intelligence
 tags:
